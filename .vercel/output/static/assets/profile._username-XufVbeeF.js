@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-BQP7iqMz.js";import{s as t}from"./index-DRmGhzan.js";import{a as n}from"./v11-DEQZbeeB.js";var r=e();function i(){let{username:e}=t.useParams();return(0,r.jsx)(n,{username:e})}export{i as component};

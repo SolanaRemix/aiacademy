@@ -1,0 +1,1 @@
+function e(e){return new Worker(`/assets/ts.worker-Jo5PAuZv.js`,{name:e?.name})}export{e as default};

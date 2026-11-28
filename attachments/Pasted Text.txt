@@ -1,0 +1,138 @@
+V1.1 ADDENDUM — UNIFIED AI PROMPT & CODE EXECUTION WORKSPACE
+
+Implement an integrated, in-browser AI Prompt and Code Execution Studio inside GODS AI ACADEMY → AI Practice Lab.
+
+1. UNIFIED WORKSPACE
+
+Create a professional workspace with:
+
+* Monaco code editor.
+* Python syntax highlighting.
+* JavaScript syntax highlighting.
+* Prompt editor with syntax-aware formatting.
+* System instruction editor.
+* User prompt editor.
+* Model and provider selectors.
+* Run and Stop controls.
+* Save and load snippets.
+* Execution history.
+
+2. MULTI-MODEL SIDE-BY-SIDE COMPARISON
+
+Allow students to execute the same prompt against multiple configured AI providers and models.
+
+Support up to four comparison panels.
+
+Each panel must display:
+
+* Provider name.
+* Exact model identifier.
+* Prompt configuration.
+* Actual response.
+* Response status.
+* Measured latency.
+* Token usage when available.
+* Actual or estimated cost when available.
+* Errors and rate limits.
+
+Provide:
+
+* Run all models.
+* Run individual model.
+* Clear results.
+* Compare responses.
+* Copy output.
+* Save comparison.
+* Export results.
+
+All requests must use authorized server-side provider integrations.
+
+Clearly distinguish actual provider execution from simulated educational demonstrations.
+
+3. SPLIT-SCREEN LAYOUT
+
+Desktop:
+
+* Left: prompt/code editor.
+* Right: output comparison panels.
+
+Allow adjustable panel sizes.
+
+Mobile:
+
+* Responsive tabbed comparison.
+* Swipe or switch between model results.
+* Maintain accessible controls.
+
+4. COMPARISON ANALYSIS
+
+Create an educational comparison view.
+
+Compare:
+
+* Accuracy against the task rubric.
+* Completeness.
+* Instruction adherence.
+* Output structure.
+* Reasoning quality where assessable.
+* Latency.
+* Token usage.
+* Cost.
+
+AI-generated scoring must be identified as automated evaluation, not objective truth.
+
+Allow students to manually score results.
+
+5. CODE AND PROMPT EXECUTION
+
+Support two distinct execution paths:
+
+A. PROMPT EXECUTION:
+Send prompts to actual authorized provider APIs.
+
+B. CODE EXECUTION:
+Run Python and JavaScript inside the isolated execution infrastructure defined in V1.1.
+
+Never execute arbitrary code inside the primary application server.
+
+6. PERSISTENCE
+
+Save:
+
+* Prompt versions.
+* Code snippets.
+* Selected models.
+* Comparison sessions.
+* Actual provider responses.
+* Execution results.
+* Evaluation scores.
+* Performance metrics.
+
+All records must be associated with the authenticated student and protected by ownership checks.
+
+7. VISUAL DESIGN
+
+Maintain the existing premium GODS AI ACADEMY glassmorphism identity.
+
+Use professional multi-panel layouts, glowing blue/purple accents, clear model identification, readable code, and elegant output cards.
+
+8. ACCEPTANCE TESTS
+
+Verify:
+
+1. Python syntax highlighting.
+2. JavaScript syntax highlighting.
+3. Prompt editing.
+4. Real provider execution.
+5. Two-model simultaneous comparison.
+6. Four-model comparison when configured.
+7. Individual model execution.
+8. Actual latency reporting.
+9. Error handling.
+10. Saved comparison history.
+11. Mobile responsiveness.
+12. Secure execution and provider credential isolation.
+
+Do not mark a model comparison successful unless actual provider responses are received and verified.
+
+END OF ADDENDUM.

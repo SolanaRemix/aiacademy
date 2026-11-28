@@ -1,0 +1,42 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "GODS AI Academy",
+      "hasCanvas": false,
+      "bodyTextLen": 608,
+      "bodyTextHash": "e4850b4f3470758773315fc0e97a161128aa7b714129bd7cb5e2722543d51680",
+      "bodyTextPrefix": "GODS AI ACADEMY Home My Learning AI Universities Agent School Mo",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/stable-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "GODS AI Academy",
+      "hasCanvas": false,
+      "bodyTextLen": 3378,
+      "bodyTextHash": "1501d706a9665e741ef1b07907de5a86f6f5219be8f43fb131c39beb0f41a333",
+      "bodyTextPrefix": "GODS AI Sign in ENTERPRISE AI UNIVERSITY · V1 Learn AI. Master A",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/stable-built-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND NOTE: no custom public/og.jpg — the platform will serve the og.grok.me placeholder. Custom cards are the default for games of every kind (DOM board/word games included), whimsical apps, creative tools, and brand-forward pages — only plain utilities (converters, CRUD trackers, admin dashboards) keep the placeholder. If this app is not a plain utility, finish the brand-asset pass per /workspace/.grok/skills/og/SKILL.md."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/stable-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "mobile: body text changed (401 -> 3378 chars, hash mismatch)"
+  ]
+}

@@ -1,0 +1,1 @@
+import{n as e}from"./exams-BHWsNqjh.js";var t=e;export{t as component};
