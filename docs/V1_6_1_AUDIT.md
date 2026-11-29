@@ -34,8 +34,9 @@ Date: 2026-11-28. Source of truth: private repository `SolanaRemix/aiacademy`. T
 ## Defects confirmed and repaired
 
 1. **Revoked certificate self-restore.** `issueCertificate` treated every non-`issued` row as eligible to update. A student who still met the course rules could set a `revoked` row back to `issued`. `certificateStudentAction` now returns `blocked` unless the row is absent, `issued`, or `pending_review`.
+2. **Abandoned exam locked the tutor.** `askTutor` and `askCoach` refused while any `in_progress` attempt existed, and `startExam` reused that row after the clock had already run out. `closeExpiredExamAttempts` marks those rows `expired` after the same window submit already uses (minutes plus 30 seconds). Rows are not deleted.
 3. **Factory `README.md` could not be saved.** `safePath` rejected capital letters. Templates insert `README.md` on create. Save now accepts capitals and still rejects `..` and absolute paths.
 
 ## Not claimed
 
-Signed-in create/reload/update of passport, factory files, or certificates was not executed against a database in this pass. Cross-user requests were not sent. Production DNS, SSL, and deployment ids were not inspected beyond the public homepage loading. No payment, refund, or revenue figure was produced.
+Browser login, logout, and reload were not executed. The isolation script used synthetic ids on a fresh in-memory database, not the production database. Production DNS, SSL, and deployment ids were not inspected beyond the public homepage loading. No payment, refund, or revenue figure was produced.
