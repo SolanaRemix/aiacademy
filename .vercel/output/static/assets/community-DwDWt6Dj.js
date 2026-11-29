@@ -1,0 +1,1 @@
+import{t as e}from"./community-D5nOKdWW.js";var t=e;export{t as component};

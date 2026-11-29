@@ -1,0 +1,1 @@
+import{n as e}from"./saas-v15-DtN6ms9J.js";var t=e;export{t as component};

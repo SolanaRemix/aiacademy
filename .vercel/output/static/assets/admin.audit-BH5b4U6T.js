@@ -1,1 +1,0 @@
-import{t as e}from"./admin-d2HaOZ_B.js";var t=e;export{t as component};

@@ -1,1 +1,0 @@
-import{n as e}from"./studio-B3CfhxyO.js";var t=e;export{t as component};

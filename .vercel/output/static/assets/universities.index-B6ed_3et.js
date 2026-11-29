@@ -1,1 +1,0 @@
-import{r as e}from"./catalog-CLgah88c.js";var t=e;export{t as component};

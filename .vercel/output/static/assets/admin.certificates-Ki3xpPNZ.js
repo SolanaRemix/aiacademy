@@ -1,0 +1,1 @@
+import{n as e}from"./admin-DXpMNqA2.js";var t=e;export{t as component};
