@@ -1795,6 +1795,111 @@ export const getSaasOps = createServerFn({ method: "GET" })
     return saasOps(context.userId);
   });
 
+export const getPassportDesk = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    const { passportDesk } = await import("./intelligence.server");
+    return passportDesk(context.userId);
+  });
+
+export const getSkillPaper = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .validator((key: string) => text(key, 40))
+  .handler(async ({ data }) => {
+    const { paper } = await import("./intelligence.server");
+    return paper(data);
+  });
+
+export const submitSkillCheck = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: { key: string; answers: number[] }) => {
+    if (!Array.isArray(input?.answers) || input.answers.length > 12) throw new Error("Invalid input");
+    return {
+      key: text(input?.key, 40),
+      answers: input.answers.map((value) => {
+        const parsed = Number(value);
+        if (!Number.isInteger(parsed) || parsed < 0 || parsed > 8) throw new Error("Invalid input");
+        return parsed;
+      }),
+    };
+  })
+  .handler(async ({ data, context }) => {
+    const { submitSkillCheck: submit } = await import("./intelligence.server");
+    return submit(context.userId, data.key, data.answers);
+  });
+
+export const saveCareerProfile = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: { objective: string; industry: string; roleKey: string; experience: string; interests: string; workType: string }) => ({
+    objective: optionalText(input?.objective, 400),
+    industry: optionalText(input?.industry, 80),
+    roleKey: optionalText(input?.roleKey, 40),
+    experience: optionalText(input?.experience, 400),
+    interests: optionalText(input?.interests, 240),
+    workType: optionalText(input?.workType, 80),
+  }))
+  .handler(async ({ data, context }) => {
+    const { saveCareer } = await import("./intelligence.server");
+    return saveCareer(context.userId, data);
+  });
+
+export const savePortfolioEntry = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: { id?: number | null; title: string; summary?: string; category?: string; requested: string; visibility: string; confirmPublic?: boolean; sourceKind?: string; sourceRef?: string; license?: string }) => ({
+    id: input?.id ? positiveInt(input.id) : null,
+    title: text(input?.title, 80),
+    summary: optionalText(input?.summary, 600),
+    category: optionalText(input?.category, 40),
+    requested: text(input?.requested, 20),
+    visibility: text(input?.visibility, 20),
+    confirmPublic: Boolean(input?.confirmPublic),
+    sourceKind: optionalText(input?.sourceKind, 20),
+    sourceRef: optionalText(input?.sourceRef, 80),
+    license: optionalText(input?.license, 80),
+  }))
+  .handler(async ({ data, context }) => {
+    const { savePortfolio } = await import("./intelligence.server");
+    return savePortfolio(context.userId, data);
+  });
+
+export const getPublicPortfolio = createServerFn({ method: "GET" })
+  .validator((username: string) => {
+    const name = text(username, 20).toLowerCase();
+    if (!usernameOk(name)) throw new Error("Invalid input");
+    return name;
+  })
+  .handler(async ({ data }) => {
+    const { publicPortfolio } = await import("./intelligence.server");
+    return publicPortfolio(data);
+  });
+
+export const askCoach = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: { mode: string; question: string }) => {
+    const mode = text(input?.mode, 20);
+    if (!["learn", "explain", "practice", "debug", "build", "challenge", "career"].includes(mode)) throw new Error("Invalid input");
+    return { mode, question: text(input?.question, 1000) };
+  })
+  .handler(async ({ data, context }) => {
+    const { askCoach: ask } = await import("./intelligence.server");
+    return ask(context.userId, data);
+  });
+
+export const getIntegrationBoard = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .handler(async () => {
+    const { integrations } = await import("./intelligence.server");
+    return integrations();
+  });
+
+export const getPassportOps = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    const { passportOps } = await import("./intelligence.server");
+    return passportOps(context.userId);
+  });
+
+
 
 
 

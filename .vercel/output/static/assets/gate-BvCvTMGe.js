@@ -1,1 +1,0 @@
-import{r as e}from"./useRouter-BQP7iqMz.js";import{o as t,r as n}from"./shell-CvTQAKFd.js";import{c as r}from"./ui-BX58cS3V.js";var i=e();function a({children:e}){let{user:a,isPending:o}=t();return o?(0,i.jsx)(r,{}):a?e:(0,i.jsx)(n,{})}export{a as t};

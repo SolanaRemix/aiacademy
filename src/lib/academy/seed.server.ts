@@ -15,6 +15,8 @@ export function ensureSeeded(): Promise<void> {
     await ensureModels();
     const { ensureSaas } = await import("./saas.server");
     await ensureSaas();
+    const { ensureIntelligence } = await import("./intelligence.server");
+    await ensureIntelligence();
   });
 }
 

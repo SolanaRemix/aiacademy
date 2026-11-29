@@ -1,0 +1,1 @@
+import{r as e}from"./useRouter-BQP7iqMz.js";import{c as t}from"./index-COwQmmu8.js";import{t as n}from"./exams-D_OEbG0-.js";var r=e(),i=function(){let{slug:e}=t.useParams();return(0,r.jsx)(n,{slug:e})};export{i as component};

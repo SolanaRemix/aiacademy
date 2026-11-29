@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/shell";
 import { Badge, Card, PageHeader, Skeleton } from "@/components/ui";
-import { getDesk, openSession } from "@/lib/academy/fns";
+import { getDesk, getPassportDesk, openSession } from "@/lib/academy/fns";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 
 type Desk = Awaited<ReturnType<typeof getDesk>>;
@@ -10,6 +10,7 @@ type Desk = Awaited<ReturnType<typeof getDesk>>;
 export function HomePage() {
   const { user } = useCurrentUserState();
   const [data, setData] = useState<Desk | null>(null);
+  const [passport, setPassport] = useState<Awaited<ReturnType<typeof getPassportDesk>> | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -17,6 +18,10 @@ export function HomePage() {
       if (user?.id) await openSession({ data: user.displayName ?? "" }).catch(() => undefined);
       const desk = await getDesk();
       if (!cancelled) setData(desk);
+      if (user?.id) {
+        const card = await getPassportDesk().catch(() => null);
+        if (!cancelled) setPassport(card);
+      }
     };
     load().catch((reason: unknown) => {
       if (!cancelled) setError(reason instanceof Error ? reason.message : "Could not load the academy.");
@@ -100,6 +105,20 @@ export function HomePage() {
           ) : (
             <p className="mt-3 text-sm"><Link to="/learn" className="text-primary">Take the skill assessment</Link> to store a recommendation on your account.</p>
           )}
+        </section>
+      ) : null}
+      {viewer ? (
+        <section className="mt-8">
+          <h2 className="text-xl">Skill passport</h2>
+          <p className="mt-1 text-sm text-muted">The next line is computed from your enrollments and results. It is not a generated study plan.</p>
+          {passport && passport.ok ? (
+            <Card className="mt-3">
+              <p className="text-sm">{passport.next.course ? passport.next.course.why : "No further course is open on this plan."}</p>
+              {passport.next.skill ? <p className="mt-2 text-sm text-muted">{passport.next.skill.name}: {passport.next.skill.why}</p> : null}
+              <p className="mt-2 text-sm tabular-nums">{passport.skills.filter((skill) => skill.level === 0).length} skills not assessed.</p>
+              <Link to="/profile" className="mt-3 inline-flex min-h-11 items-center text-sm text-primary">Open the passport</Link>
+            </Card>
+          ) : <p className="mt-3 text-sm"><Link to="/profile" className="text-primary">Open the passport</Link></p>}
         </section>
       ) : null}
       {data ? (

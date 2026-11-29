@@ -16,6 +16,7 @@ import {
   getLeaderboard,
   getMySocial,
   getPublicProfile,
+  getPublicPortfolio,
   getSandbox,
   grantXp,
   haltSandbox,
@@ -108,8 +109,12 @@ export function SocialPanel() {
 
 export function PublicProfilePage({ username }: { username: string }) {
   const [data, setData] = useState<Awaited<ReturnType<typeof getPublicProfile>> | null>(null);
+  const [portfolio, setPortfolio] = useState<Awaited<ReturnType<typeof getPublicPortfolio>>>([]);
   const [note, setNote] = useState<string | null>(null);
-  useEffect(() => { getPublicProfile({ data: username }).then(setData).catch(() => setData({ found: false })); }, [username]);
+  useEffect(() => {
+    getPublicProfile({ data: username }).then(setData).catch(() => setData({ found: false }));
+    getPublicPortfolio({ data: username }).then(setPortfolio).catch(() => setPortfolio([]));
+  }, [username]);
   return (
     <Shell>
       <PageHeader kicker="Student" title={username} lede="Certificates on this page are academy records, not degrees or licenses." />
@@ -146,6 +151,10 @@ export function PublicProfilePage({ username }: { username: string }) {
           <Card>
             <h2 className="text-lg">Projects</h2>
             <ul className="mt-2 space-y-1 text-sm">{data.projects.length === 0 ? <li className="text-muted">No published practicals.</li> : data.projects.map((item) => <li key={item.id}>{item.challenge_slug}</li>)}</ul>
+          </Card>
+          <Card>
+            <h2 className="text-lg">Public portfolio</h2>
+            <ul className="mt-2 space-y-2 text-sm">{portfolio.length === 0 ? <li className="text-muted">No public portfolio entry. Private work stays off this page.</li> : portfolio.map((item) => <li key={item.title}>{item.title} · {item.status}{item.license ? ` · ${item.license}` : ""}<span className="mt-1 block text-muted">{item.summary}</span></li>)}</ul>
           </Card>
           <Card>
             <h2 className="text-lg">Activity</h2>

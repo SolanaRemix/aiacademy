@@ -1,0 +1,1 @@
+import{n as e}from"./saas-v15-B80AbPLo.js";var t=e;export{t as component};

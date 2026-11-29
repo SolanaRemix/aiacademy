@@ -10,6 +10,7 @@ import {
   getAdminCourse,
   getAdminCourses,
   getAdminHome,
+  getPassportOps,
   getAdminUsers,
   getAudit,
   getCertificateAdmin,
@@ -52,8 +53,12 @@ export function AdminFrame({ children }: { children: React.ReactNode }) {
 
 export function AdminHomePage() {
   const [data, setData] = useState<Awaited<ReturnType<typeof getAdminHome>> | null>(null);
+  const [passport, setPassport] = useState<Awaited<ReturnType<typeof getPassportOps>> | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => { getAdminHome().then(setData).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Not allowed.")); }, []);
+  useEffect(() => {
+    getAdminHome().then(setData).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Not allowed."));
+    getPassportOps().then(setPassport).catch(() => setPassport(null));
+  }, []);
   return (
     <AdminFrame>
       <PageHeader title="Administration" lede="Operational counts. AI currency cost is not invented. A paid plan stays unchanged until an administrator confirms the order. No card is collected here." />
@@ -74,6 +79,14 @@ export function AdminHomePage() {
             <Card key={label}><dt className="text-sm text-muted">{label}</dt><dd className="font-display text-3xl tabular-nums">{value}</dd></Card>
           ))}
           <Card className="sm:col-span-2"><dt className="text-sm text-muted">Payments</dt><dd className="text-sm">{data.payment}. {data.costNote}</dd></Card>
+          {passport ? (
+            <>
+              <Card><dt className="text-sm text-muted">Skill checks stored</dt><dd className="font-display text-3xl tabular-nums">{passport.skillChecks}</dd></Card>
+              <Card><dt className="text-sm text-muted">Career profiles</dt><dd className="font-display text-3xl tabular-nums">{passport.careerProfiles}</dd></Card>
+              <Card><dt className="text-sm text-muted">Portfolio entries</dt><dd className="font-display text-3xl tabular-nums">{passport.portfolioEntries}</dd></Card>
+              <Card className="sm:col-span-2"><dt className="text-sm text-muted">Passport</dt><dd className="text-sm">{passport.publicEntries} public entries. {passport.note}</dd></Card>
+            </>
+          ) : null}
         </dl>
       ) : null}
       {data?.pendingOrders?.length ? (

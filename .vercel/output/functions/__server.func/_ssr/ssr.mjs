@@ -133,7 +133,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-XZa4SKqO.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-BwENds8_.mjs");
 	const startManifest = tsrStartManifest();
 	let routes = startManifest.routes;
 	routes[rootRouteId];
@@ -155,691 +155,727 @@ async function getStartManifest(matchedRoutes) {
 var manifest = {
 	"013e6d59b408e4299a928c80f27f05c8facbec637e1bb1c2148025e94c64f002": {
 		functionName: "runComparison_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"01996d1477540c5c982c56c3538cb0c2feea4e73cbc67a9da2caa1bbf26ff6fd": {
 		functionName: "hideActivityEvent_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"049bf32c89c6056f2c7c81e2ea0c7757b1d1dea4935c25868d984443a043939c": {
 		functionName: "saveSaasFile_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"04bff0fb3e3c9b0b2e2befea54c0971451441b27776e6d6e0587a4faeecfc823": {
 		functionName: "getAdminCourse_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"063b09a76ce7c67d5622acb9f3cd22392bb3c9fc18bc61e82aa19a24ce308194": {
 		functionName: "getEvaluationDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"07d462ae9e55d33de54b75607ccbf5a4ab21a429f34f4216e78d7c7686edbe3d": {
 		functionName: "getProjects_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"08147f7a3d639e5f11a3950794a98e02778cb8034ad3c4b2b3d484d10d311057": {
 		functionName: "getCommunity_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"089ba7dd36028f9e5e5a3937a0f0a29730065db4f9b9b99aa22bec0a33bd0597": {
 		functionName: "requestSaasDeploy_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"0ab9b221904e2d3c17d608d9bfe2525fcb1b150603d3fdbe0762309698d98708": {
+		functionName: "getPublicPortfolio_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"0ee417207909626afe7173d84972d0921a12d39bc80321aad533163a160a1ced": {
 		functionName: "getModels_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1264e512cb55460a49a41fda7113d57861c646b2a08e67dbdfb0540dce6bfcea": {
 		functionName: "requestSaasCheckout_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1af56acc8a40e1e56d991a6eefcc361cc639b7958faad61c3fe414c65d7dd924": {
 		functionName: "getPlans_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1d566ce810e1bd8f3c742540c205bac6a783c5784310495806c406343014d516": {
 		functionName: "getChallenge_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1dc6415281b7e6ae2b003b951acb4feeb805e4bc1348b5f8c3f07909f19c60e0": {
 		functionName: "getModelOps_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1e529df549d7a919f8c9dd6af750b8f35b2f883699e126fed7362effe657cd06": {
 		functionName: "getLearning_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1f14283960413860fff908b46817b51e35fe8ebe3a14986dfb2dd67a84556102": {
 		functionName: "finishExam_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1f9b9066d8e616aa55567ee95f9be4f0c613ffcac6510eb4b5c974d377bd2fab": {
 		functionName: "uninstallVisualCopy_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"1fe186e405d28fc82ffa9d6083d19be624cb2ef5db295a0b8caac26436f31065": {
 		functionName: "getAgentDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"21aa3cbbd462c1f50b419d7e7a22b855c08d5d11c58f5bf38ca37439ef3676c9": {
 		functionName: "submitTrainingJob_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"225d2bf5d20803d6285b89250c1964525baa618d102c1b6ad2de0a93904f4118": {
 		functionName: "getComparisons_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"238095d07ec5018f80c28662f5bc03cd9940895c57f1259c10cd3d8dafa38670": {
 		functionName: "saveSaasPlan_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"2553afd3b17f4e5ecafb01e4d7326574134f9c0123ea18c91eb7e5e983a9297d": {
 		functionName: "publishWork_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"2ce423094c738b666a9fc8812e3f9295f71146a2bce8384ec4c4fb33f2455afb": {
 		functionName: "restoreSaasProject_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"2ed3ad53484d23b71e3f9a7549f7b45dfea308c2b3cdbf55d7df9363d7533c91": {
 		functionName: "getVisualDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"31159a4b6ab28e6f45502a1233d66437e5a571e8f079c2f17296cad07ba4b5e3": {
 		functionName: "exportDatasetFile_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"31beb016b85e875c210f84940b8b498c2dfee4d5a4b05fc86e9c3ed83125fa86": {
 		functionName: "getAchievements_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"363f8083d1bf56e8dd231afe2163de8f3d03148f14af84b386f88150b5080c06": {
 		functionName: "getAdminUsers_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"36673f3932430e1e55587ec4e676d6feb9e655fa5e4216e49748dec3e27d9960": {
 		functionName: "saveHumanScore_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"378672d2d241e23ed21094a02906b41e8ea1082875869fae607906a681ffff9c": {
 		functionName: "commentVisualNode_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"381a361a1406afd5e21988641174ea5e5e6bde10d81bd56faee03ad9a8311135": {
 		functionName: "commentActivity_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"38af9216b2e46d99cecd5d39d5714e87a9296570f6ec6a2760a413f1b77ef5a3": {
 		functionName: "getEngineeringHome_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"3acfb65e1ac85d3e0dd5b533e7ae4349fe568e6b7575b9b957e392ec9ced1980": {
 		functionName: "getCatalog_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"3af5bf081c7540c63c23c371b867704592dbffa4113f50ebcefc8ae75d481426": {
 		functionName: "retryTrainingJob_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"3b6d16f010521fe97a234410e0fc353a6b287f4bdcf945612822ed5ec8db7914": {
 		functionName: "submitLessonCheck_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"3c83923621f96b6e4a4ccc499459ac4548d28774fc4ccf69b514123953591d74": {
 		functionName: "getCertificates_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"3d6c390d4ddac25c68a6b588627393b902a8fe246ca96743dbf28d70f94df4fe": {
 		functionName: "openExam_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"3e124bb00382a79505848177f141c75b55c880d28f090f48822cb0fd857f9f25": {
 		functionName: "previewMarketListing_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"3f0dbaeb18046057dbf10db02cae3f23996b95545c4a7fa1e5ff517b423caf4c": {
 		functionName: "compareVisualVersions_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"412d975c4e27dc1b0db2ba5debed3d7d28080d885a3dbbe068fb9cd86938f021": {
 		functionName: "cancelTrainingJob_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"426b48ea260c5ff9f8f713b42193841111f430ea60a44c8ba8fcff3784bc1152": {
 		functionName: "syncSource_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"42fa21fb65880796d08d34380f5cd51ddd27b2804c203f7db8d047288766b2fd": {
 		functionName: "getExams_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"4368538a2b14309e4993ab806d22bc945f38c0de06e8e2b10614055ba4bbc86b": {
 		functionName: "moderatePost_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"445098966158d44dd15db5b600d7d97a4c27e09f16d72a5eb388f68b386b34d1": {
 		functionName: "getSandbox_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"44552b6b5b17d51b15a5e596e49cc21c01383769f9909705834f91a34df69092": {
 		functionName: "sendSaasChat_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"45a634d9322d4796ec3c659e4f043869c016e178f419d3b472c910750315588a": {
 		functionName: "getCourse_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"4695ab4998ddddcc97b1861d43557e172841f84d592e8e42498f218390379f38": {
 		functionName: "haltSandbox_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"46fe6f2a723c5c56793066fda20e35ea481ae3601f21ff09d7aeb38c5bb8b20d": {
 		functionName: "getAdminCourses_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"48adeed0a5f293bed7f5b20c56c2ebf1763b8ad3a15c51cae997aa670e41f339": {
 		functionName: "compareBaseModel_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"4a5b920d5fd9f63b628865d298c777144452da80d6c2544373e345f65a5f2753": {
 		functionName: "getWorkflow_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"4ee4cbcdf7167ec2dfd64a1dcd748d651723fe6ec10ca904e770a17901f3634b": {
 		functionName: "getTrainingJob_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"51a0d53b6e04f22ae0d93ed09d9236f0ab62d172c1edd55f584347e678aab40a": {
 		functionName: "getSaasOps_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"53bfd5b07acdfb9ef5bfa7f88e54b04a1406f6d6d7fcd3ded0ec53020364f7ec": {
 		functionName: "getStudio_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"56cfebcea9611c72d7b136c9226985c11f9cb9f2f0ec8776433456cfa08ab221": {
 		functionName: "approveWorkflowNode_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"57d57e4e97a672c75e2234e6b378fdfd89b984ad2ff30941fe430c716bceb8a3": {
 		functionName: "saveAgentConfig_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"59f206ca35558d008745137bde5804005e2497b81fb8b8bca54556ca2d162515": {
 		functionName: "copyTemplate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"5a0fcfd7b55ee33424c02c3ad67bdb7428d836673b09b853120967078fd29a80": {
 		functionName: "getSchool_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"5bf7d97da3bcd4e533090d9f4ee3fe08c0d20b7c566bdb0d64a2744c4f86b2d2": {
+		functionName: "askCoach_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"5c0afc2b4ddcde41ba8244ed4b47054863730c21833114b19d371ed0711dd59a": {
 		functionName: "saveDatasetRecord_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"5caea561b92c1816ed4d5246ae98612b1b4e3a15a60d2297af96206768a2fd84": {
 		functionName: "enrollCourse_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"5cddc5043d3a9ed736e46dcbb7e5da0084d701d7488bd014fcc2d0edbbb00cf7": {
 		functionName: "stopVisualRun_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"5d90a06e9753e90c689c362fbd1438e748662741f634d63de2c69a90f48101d8": {
 		functionName: "getLesson_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"5e2a477715ed317ec03fde7c5c140e0015e014bbd08e3f42960ffc09c6a813f7": {
 		functionName: "getDatasetRecord_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"6074e3da41b7a03e7fb9c57b5be73e08ceacee00cefd18434d98d105dbb04cc0": {
 		functionName: "pingProvider_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"62737c9f52026535404374d67355c3bd16cbfd650929a4693ef2438fccce30ea": {
 		functionName: "getAdminEngineering_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"63024c25bea4ed95d1cf78c68fe86cd8638ce4e445731b301af94aa045391464": {
 		functionName: "becomeFounder_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"63e05f0e0335f8921f2da96a85400e0a0e3ee40e79964816a4718bdc8244cda3": {
 		functionName: "saveSaasIdea_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"641050c2e3ffe49ecda852ca092e8e8a2bae840f4864d1e671dd73b10d382c0c": {
 		functionName: "runDueVisual_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"6aab9314e7b849dcf806df4c7679bd9b8dfa1a08335c028fe756d90bde461e01": {
+		functionName: "saveCareerProfile_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"6caa41feb3713ec0dd9d30babb8659ada24490729efb041e5c6235cdd3d5aa3e": {
+		functionName: "getSkillPaper_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"6cad05598f7f2504e2202aec31f87aff01bec72cbd7d0c5d38eba0efebcdd410": {
 		functionName: "saveSaasLaunch_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"6edbeab03bea1e9ab4bddffe267fd990dae67d013d565afd626c737146c79c7e": {
 		functionName: "getSaasDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"6f5428baee107f41101e80b581168b14f81d69f7f2f71c9cfebdb2e8232b749f": {
 		functionName: "getMySocial_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"701cfc9285c8df1fecbe32513cf2461fd6438a4c29397dd1b9082e0c29dcca92": {
 		functionName: "registerModelRecord_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"721327a60882cd9224ffb2b615c11141c85ba20abaaef7c61476278526d1b2fb": {
 		functionName: "decideSubmission_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"721fbcbb594ad06fe7c53725a61e5b0c41b5c528b631d0296c1ffb33b2124697": {
 		functionName: "flagPost_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7224079be83ac215741ba2727f4cf35778213404947cddbd59b3b126e714caa3": {
 		functionName: "reportStudent_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"72b03173deba2b26f5cc8002dca231bea555795524f13e11e538b09ef258c719": {
 		functionName: "deleteDatasetRecord_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"73585e7bd668937300f5ec7dc603d22af0df410de267ec462ec4bbd289ece022": {
 		functionName: "reviewMarketListing_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"735c1bef562cb3e4a7b3ca64608b2464623ea576a059597f70908d2529fcde2b": {
 		functionName: "saveKnowledgeCollection_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"745887d0630ab6976b76fb58cc422c16bec26b91fc044c59d6282a7d1c1f6c2e": {
 		functionName: "getAdminHome_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"762a22a3784b179aa53fce018d61ef7709c5abc21ee4377e30fa7df82948aac7": {
 		functionName: "saveVisualGraph_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7aec587c98718fba1228fe038bc51c43fdc2b8d330bcd357f507f8fdf21584af": {
 		functionName: "runVisualGraph_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"7ba2bb17432f8f2d16c85e565dcd2be0aecf55ea24a0f67daa65c4c01f97fc95": {
+		functionName: "getPassportDesk_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7c0b5fe5ff75fa912f55e2a873da71b940218e8ba237803c2b04b9235303c9bd": {
 		functionName: "saveCourse_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7c983be5265056b57a6ea341e44e8b85bad1b757f8bda2a9634391fdbe8cf8de": {
 		functionName: "getSaasAnalytics_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7cb5aaac96c0e184781a074c0159cb61c4085a4c565cf1628814cde213f87f19": {
 		functionName: "getReviewQueue_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7df376f4a792d3fa1f78b906045d92e9d24e11e2028995b2335becec5685dc45": {
 		functionName: "downloadCertificate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7e72de6f9727e3e1e631c4a75f93ea236cb3234808bcf8df880ab27afa216916": {
 		functionName: "savePanelScore_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"7fbf75bf47c00b4d131d87e5e715bdad0fe5c4d754d58a3084abd5c0caf82ac8": {
 		functionName: "getTrainingDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"804fdc29dab33ca958384cacf3808a4116202cb5ee84c229e2516c9c72388c47": {
 		functionName: "removeSnippet_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"81d6b43e145b3c56a78b7eebce335f4a730ba6307c6af42bf088561a23e4553a": {
 		functionName: "getAgent_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"86d8219efc3670e9afffd7beed8baf7c7ca539c3590ad5cd0a0fe9a6600d5875": {
 		functionName: "openSnippet_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"87b21f18ebbf7759b414de967e282630fe49012b74699059b6a4f36ec81b7ad9": {
 		functionName: "getPassport_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"88d6191d8bdcacd26ccda9c3d6c7a2514eed080eb6bec0ac5962abc3c62d6881": {
 		functionName: "getHome_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"8b388d3a707c41519fd7a96ffdba4e5398e74ae00cad8fe6ea5a40910f338ecd": {
 		functionName: "saveWorkflowGraph_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"8ce4a0a3798059bbde2fd8b5328ab40e2084844409b0e865da9607e1c3b1633c": {
 		functionName: "getCertificateAdmin_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"8cfdaadd376971da62d44b19816152acfc5d9d46b018c33db7e2bb6bf62ecfbf": {
 		functionName: "saveXpPolicy_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"8f71a02bba09e1c74bac9915038d4f43157ab72a695f415d43442161877ed404": {
 		functionName: "decideCertificate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"90b15f74774a95f877889475efd6411e744e84b380cf0bc6b39919ace283a9ee": {
 		functionName: "getSaasHome_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"910d0f48cb914276aca37b3702e897b5dfa92257216190a7a3b43a96ce6b0670": {
 		functionName: "restoreVisualVersion_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"921533a2f14df59373abff5c725664494059cd79c5b941c5d6e05d531a770be1": {
 		functionName: "startTeam_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"94832943fef0d57e60a2757a242e8647f7f0417724d636870eb32e402b00f47a": {
 		functionName: "requestCertificate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"94afa3bb31f72ff9eb8e71c31017dd56973c80d974800f4a2a3412775ffcac6e": {
 		functionName: "runAgentTest_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"94ea10d92276c81ae3a9bfb859fb21b3a098a27a51cd08d35a3a2f6e0e489441": {
 		functionName: "saveLesson_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"9648312921dcb371c964e8abd3f8f44eb5c728d049f428a6b932a5f73fb43270": {
 		functionName: "copySnippet_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"975628868ac63862730cedc84fa1cca6da9e8ad4e223083db66a8311114052f5": {
 		functionName: "getUpdates_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"9771c980975a4f96c26b460588d1dec15e2bcb319f986008753ea2fb86357c0c": {
 		functionName: "inviteVisualMember_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"9996ec5c8170309f60c3cfad9069066b35b63f0853c835ef3431cb6775c84659": {
 		functionName: "getAudit_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"9b83f3377ddaffe64cc525d4295e992112652eb354dc069ef58ced9aea859016": {
 		functionName: "saveSaasDomain_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"a306b9a21928e0822100f32311adaedf7f53e1e2cf20662b5fbbe7ab438e696b": {
+		functionName: "getPassportOps_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"a4f0c3e2b6e2f546dd9f2d5dd01b2db07aa72458d467e9f66516344ae074a5a7": {
 		functionName: "foundOrg_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"a68f15f10ffc8ad4fa0c9936be71212f36123f7b7c51c9f8f39f1d8c615a197c": {
 		functionName: "lookupCertificate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"a8250862d0abfcc0ab2160182f02858132dc6af178c0cf53f15834c7b6e6f422": {
 		functionName: "copyAgent_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"aab1e87d71db317fee5d7888370173e35c934714c7e5fdbad4ee3d494f27ebe5": {
 		functionName: "getGamificationAdmin_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"aabc3e0d3d226d056b2088d26fb39dd187ab7ff11148b3ccf1631cd238d603d0": {
 		functionName: "reportActivityEvent_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"abbf5aa840a448b6c01515916fc641773930c657a4cb0e12ebc212c59575aef2": {
 		functionName: "runWorkflowGraph_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ac264f9c5ec9ecc145fd651481d52e5ec333f60ba7a166a68bc1d593f2c16bcb": {
 		functionName: "grantXp_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ae62b28bfd8692716d67eedd1d40499f58cf2ec90d4ec58d07ca90802d333fd1": {
 		functionName: "getLeaderboard_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"b0adee3af82c02b8c0a93875529a123264b68cd52228063e79f8de7d9fc936b4": {
 		functionName: "getHostingDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"b553179c87a0f815bfa436766a1e057ed3b5ea72ad6256652c0ec4d39b4bb0bc": {
 		functionName: "saveCodeSnippet_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"b556fcb861c46cb6d2c747624288a1e08f6a94fc1b82df839fb71b852cfdb471": {
 		functionName: "probeSaasIsolation_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"b59ad609ba589a8e4325b26d984a8847d6a40f05f332e9c1c10fd331a17a1983": {
 		functionName: "readNotification_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"b7a15b2dbfdf14d8fdd0eab5a425849cfa7fdd619333dc5308c0570236588a8a": {
 		functionName: "saveSocialProfile_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"b7d9d35f9418def528f7efeec264832bd623a727f1a2f3f87c18bd548d192865": {
+		functionName: "submitSkillCheck_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"b848d613605af707272350c595f0d8d744eab49a7b08f5c51d58681ef2104820": {
 		functionName: "publishMarketListing_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"bbc4afb27aee3e0f77f8e4590bf2ed66ce7a86196767c2de1e82104ecf4f8c4e": {
 		functionName: "saveKnowledgeDocument_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"bc33d78de5af2f4b7e8715cb60fedab83efa2b5c3897b9c705915cbf40f14639": {
 		functionName: "proposeCurriculumUpdate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"be2666d1c9e5f076b6e283b9e09668368941ecd1955f959c014b4ad3e0b18fbc": {
 		functionName: "sendChallenge_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"befbb6e031ed0b6a933083e6fb4c652c319bc539f10fba3680ec4af2bcdfa9fd": {
 		functionName: "saveTuningPlan_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"bf3214be3d7a1d23a15e69bd71ebf71a739a6540ccbeb5f36fe7ca62443d0e09": {
 		functionName: "getBattle_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c10d0e29406a9b2b5a2ee3b03f86f124572cbc2f7c37ffae4471391f761b92ca": {
 		functionName: "testSaasIntegration_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c119b9121ad231e8d00db97b2cc54aca3f05d97dc84e5f165f3d89029f815fed": {
 		functionName: "confirmPlanOrder_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c11f2d83ccea6fbca4e7737fc27ba06d7c6249368597d8dcf4fb8b4a8ec2ec22": {
 		functionName: "requestHost_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c15cc5ee4319f07ccc0a00468eed3aa330f86966ea15d73f0c50320ec48a53dc": {
 		functionName: "getLab_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c1f535dc872e11751a7965df6df40406a51691bf8750718055d78af86f52a569": {
 		functionName: "deployVisualWorkflow_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c3aac9c725ace1c169b3852f49e18955089d9840175ae5dcf4c5aa20d6857c40": {
 		functionName: "storePrompt_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c3d42901b34922fd942f762b0aafcf1cf3d2fe8075036818593bf7d6d3a7503f": {
 		functionName: "reactActivity_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c418af006655b3918d44e2081b3201a7815b68337773f05b6f4a81beab4049b2": {
 		functionName: "getDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"c4f82efc4688c7269902da96882b0f0a4b281c270541108ef60f39ba0d20ab30": {
+		functionName: "getIntegrationBoard_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c6eda06a50521c4ceecbf4e9f5f84650c52b0fe24f891758279d715743f57010": {
 		functionName: "getModelsHome_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"c780c931c92aa96c2804823b2256aac64a8b2c29b35a970fdf57f0d8bcdcef67": {
 		functionName: "inviteSaasMember_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"cbbecd268e48119f70e630d7e124926f1045d36aa10436a9e3311b0c966692cb": {
 		functionName: "saveVisualCase_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"cd28e91b9a90875f248711ffbc2a996fd62c561ea5bb3188d33691af6d060859": {
 		functionName: "getWorkflowDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"cdfa04a2a3dd762ac8ca602fa4d709167aa74b72e35b9d72751c852cd6569114": {
 		functionName: "decideUpdate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d14be5f84634a306271bbec226cd580c5fd23fc297f0a570b75bfe0609c5b42e": {
 		functionName: "suggestSaasIdea_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d295e12ecccd36ec09725adafb2d6ac9e4aa81bc2b5910a70d84857dfa324098": {
 		functionName: "blockAuthor_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d2e2e9536cd6d21b2df604cf3c5550b4f5b49a7ef69dc1a955f268463ae1ea45": {
 		functionName: "rateMarketListing_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d4a17897999ff0f9f7eb2c131d0fa5cefa02c124b151eb2993dd06d0d1e2ab8f": {
 		functionName: "installMarketListing_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d66ed881a674a545fa5e7cddf76fc5a4b3a61f46a16f2f817b29486ada50ff61": {
 		functionName: "checkoutPlan_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d68d3d4addc6c27fe9e44014e49d46a16cc750a8bc8f7a3911977e08ea0b51e1": {
 		functionName: "saveUserAccess_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d75845c97d2fec5bb09602bacb9d0865de670d073c7b6ae5652afbad146a7d6f": {
 		functionName: "probeCustomModel_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d7cdefcc31ca213a2adc97efe7865e671c8298a7a6f6aa91e3aec7433c15ba90": {
 		functionName: "decideBattle_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d8425ed8b1d0d48fc587310a87acd096252c5f3fed7e5ae088e7f7c1ce9b1a24": {
 		functionName: "openSession_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"d9b64e652477fe90066181f4d8291bfc5aaac1871ed5549fd85b38fbcca821c0": {
 		functionName: "getVisual_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"db1d21641e755243c0b5df14a39129f3fc1a887acbc014ee065a13cf30277ff7": {
 		functionName: "snapshotSaasProject_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"dcd6f88195d97420a56ff0aac6f34d1c916b08bea81b068e537663ca95955707": {
 		functionName: "addPost_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"dd0e82f12fc2c73eca54fd3860ea689a602f54681c0a0dc75e8b65ddec537766": {
 		functionName: "sendBattle_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"dd61b24fed34e33399d6c036b1f41e299a7e264b9ce50d1d9ad57e1c1fc26b8b": {
 		functionName: "getMarketplace_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"de31a7aa59d2fca4624ff383740f6c61b2f6949dadc16e12b39836e34fb27ea3": {
 		functionName: "executePrompt_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"de95c26e219b88f1bd38ff1938ca8d6484a39d8201eedd82316ff3ff320127e7": {
 		functionName: "tutorAsk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"df489e3f18085764ea516b2627dffbd4b0c1d847114c1360dd54650164870b86": {
 		functionName: "getKnowledgeDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"e0ee3fc1cf375ca2bc8a415eaf26d79110b32b8423cea3c96cc75deb8961fc45": {
 		functionName: "getDatasetDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"e25b4f63d9b036194f75a89e81db1a54ee189b11a9198cbc052404c6a6e0b400": {
 		functionName: "saveAssessment_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"e8267eb1f96a60190ee4853fd2d01d77a433bd984115325025f3b6c3fc9a4369": {
 		functionName: "removeKnowledge_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
+	},
+	"e952de1e6193deb5ef0b4a541457b6f907293a75c5dc783fa2888b8b4c4ab2da": {
+		functionName: "savePortfolioEntry_createServerFn_handler",
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ea5886abe724471d4f3b044c605ad0ef160a2acb6e336d339081fc407cb9f593": {
 		functionName: "runSandbox_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ebf9c9a63c2f8c057c6f0b033612691878cd302863e75d37bfb4056b60cafc7b": {
 		functionName: "exportSaasProject_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ed83d04ad4a5fdfb8bdec3e86811c5861e4523cc114fd880483d89acb14eca35": {
 		functionName: "getTuningDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"eee64e5bd3a003b96569e2910724ae86b513e4f02f8d417dc2ca5454b5d392a4": {
 		functionName: "scoreTemplate_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ef795bded780c5c05e2473ae02a3d011c6bf0abb7e4b9e5484e4bc41825f6b45": {
 		functionName: "stopWorkflowRun_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ef97a860bf5fa9269066ccadd3e3ace7f6ad50a8ef04bae971aafddec83f2a3a": {
 		functionName: "askKnowledgeCollection_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"f08e1376a9ace4e21b5aaf0b4d31823acc73c9071113e244dbbe55719c8d616c": {
 		functionName: "getNews_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"f1270840cfd0e45ef8a349157469419699243223e3e6b321faa7b92387b3ba84": {
 		functionName: "createSaasProject_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"f18ed0d89a328cf7f28c7b73662af4b61fc01100bf600a5f2393ea5d83715690": {
 		functionName: "getCustomModelDesk_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"f1c7cb390eb2fbc66b15c736589b5e31b2e127b774195ac9af23cf7aef4638c1": {
 		functionName: "reviewStudio_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"f54b98f1c0b6e7d8d8a9e7d0ef5767d97ae2a8e7a27862d1d85fdad50bbd6901": {
 		functionName: "getPublicProfile_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"f63c5777aff4a8cddfd7d75b13916af28e2d1da05eaf14fa44f97f8f10bb9dc8": {
 		functionName: "runPlayground_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"fcb4e40681de8d7178ea3427272fe9e36e694e7191ff2f201ca94ade80274c48": {
 		functionName: "getSaasProject_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"fd394e9ecb7563a8f371f03c8d75a044975df183c0130200cf6cbb369caa86a8": {
 		functionName: "addSaasSeat_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"fde8954c6d17156b4a1e56a8e61a253809f83aea0ce16fc0f96b0fe957038d76": {
 		functionName: "saveProfile_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	},
 	"ff89763476101371296a4f07f7ea0289851c2383ecbd073cf496fa2e8d93c925": {
 		functionName: "getActivity_createServerFn_handler",
-		importer: () => import("./fns-XVh_aoUn.mjs")
+		importer: () => import("./fns-BhYQ1Ty-.mjs")
 	}
 };
 async function getServerFnById(id, access) {
@@ -2244,7 +2280,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-BY-EzUKS.mjs").then((n) => n.t),
+		import("./router-DbH2N-9k.mjs").then((n) => n.t),
 		import("./start-5Z2QO8AU.mjs"),
 		import("./empty-plugin-adapters-D9UWiqvJ.mjs")
 	]);

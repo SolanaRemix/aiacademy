@@ -1,0 +1,1 @@
+import{r as e}from"./community-KPf_hCkg.js";var t=e;export{t as component};

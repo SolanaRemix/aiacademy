@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Gate } from "@/components/gate";
 import { Shell } from "@/components/shell";
 import { Button, Card, Field, PageHeader, Skeleton, inputClass } from "@/components/ui";
-import { checkoutPlan, foundOrg, getLearning, getPlans, saveProfile } from "@/lib/academy/fns";
+import { checkoutPlan, foundOrg, getIntegrationBoard, getLearning, getPlans, saveProfile } from "@/lib/academy/fns";
 import { authClient } from "@/lib/auth/client";
 
 export function SettingsPage() {
@@ -25,6 +25,7 @@ function Body() {
   return (
     <Shell>
       <PageHeader title="Settings" lede="Preferences, plan, and password. Reset-by-inbox is unavailable because no mail transport is configured. A paid plan request does not charge a card." />
+      <Connections />
       <Card>
         <form className="grid gap-3" onSubmit={(event) => {
           event.preventDefault();
@@ -97,5 +98,25 @@ function Body() {
       </Card>
       {message ? <p className="mt-4 text-sm">{message}</p> : null}
     </Shell>
+  );
+}
+
+function Connections() {
+  const [rows, setRows] = useState<Awaited<ReturnType<typeof getIntegrationBoard>>>([]);
+  useEffect(() => { getIntegrationBoard().then(setRows).catch(() => setRows([])); }, []);
+  return (
+    <Card className="mb-6">
+      <h2 className="text-lg">Connections</h2>
+      <p className="mt-1 text-sm text-muted">Configured means a server secret is present. It does not mean a test call succeeded. Nothing on this list connects an account by itself.</p>
+      <ul className="mt-3 space-y-2">
+        {rows.map((row) => (
+          <li key={row.id} className="rounded-md bg-surface px-3 py-2 text-sm">
+            <span className="text-xs tracking-widest text-muted uppercase">{row.group}</span>
+            <span className="mt-1 block">{row.name} · {row.status}</span>
+            <span className="mt-1 block text-muted">{row.note}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }

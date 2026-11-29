@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { Gate } from "@/components/gate";
 import { Shell } from "@/components/shell";
 import { Badge, Button, Card, PageHeader, Skeleton } from "@/components/ui";
-import { downloadCertificate, getAchievements, getCertificates, getPassport, getProjects, requestCertificate } from "@/lib/academy/fns";
-import { SocialPanel } from "@/pages/v11";
+import { downloadCertificate, getAchievements, getCertificates, getProjects, requestCertificate } from "@/lib/academy/fns";
+import { PassportPage } from "@/pages/passport-v16";
 
 export function AchievementsPage() {
   return <Gate><Achievements /></Gate>;
@@ -116,35 +116,5 @@ export function ProjectsPage() {
 }
 
 export function ProfilePage() {
-  return <Gate><Profile /></Gate>;
-}
-
-function Profile() {
-  const [data, setData] = useState<Awaited<ReturnType<typeof getPassport>> | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
-  useEffect(() => { getPassport().then(setData).catch(() => setData(null)); }, []);
-  const share = data ? [`${data.name || "Student"} · ${data.level.title}`, `${data.xp} XP · ${data.streak} day streak · ${data.lessons} lessons completed`, data.earned.length ? `Badges: ${data.earned.map((item) => item.title).join(", ")}` : "Badges: none yet", data.certs.length ? `Certificates: ${data.certs.map((item) => item.number).join(", ")}` : "Certificates: none issued", "GODS AI Academy record. Not an accredited degree."].join("\n") : "";
-  return (
-    <Shell>
-      <PageHeader kicker="AI Career Passport" title={data?.name || "Profile"} lede={data?.headline || "Set a headline in Settings. This page shows only records stored for you."} />
-      {!data ? <Skeleton /> : (
-        <div className="space-y-4">
-          <Card glow>
-            <p className="text-sm text-muted">{data.bio || "No bio yet."}</p>
-            <p className="mt-3 text-sm">{data.level.title} · {data.plan} plan · {data.xp} lifetime XP · {data.streak} day visit streak</p>
-            <p className="mt-2 text-sm tabular-nums">{data.lessons} lessons marked complete</p>
-            <div className="mt-3 flex flex-wrap gap-2">{data.earned.length === 0 ? <Badge>No badges yet</Badge> : data.earned.map((item) => <Badge key={item.achievement_key} tone="ok">{item.title}</Badge>)}</div>
-            <div className="mt-3 space-y-1 text-sm">{data.certs.length === 0 ? <p className="text-muted">No issued certificate yet.</p> : data.certs.map((item) => <p key={item.number}><Link to="/verify/$number" params={{ number: item.number }} className="text-primary">{item.title} · {item.number}</Link></p>)}</div>
-            {data.assessment ? <p className="mt-3 text-sm text-muted">Assessment recommendation: {data.assessment.course_slug}. {data.assessment.reason}</p> : null}
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Button variant="ghost" onClick={() => { navigator.clipboard.writeText(share).then(() => setCopied("Copied a text passport. It contains no email address.")).catch(() => setCopied("Copy was blocked by the browser.")); }}>Copy share text</Button>
-              <Link to="/settings" className="inline-flex min-h-11 items-center text-sm text-primary">Edit profile</Link>
-            </div>
-            {copied ? <p className="mt-2 text-sm text-muted">{copied}</p> : null}
-          </Card>
-          <SocialPanel />
-        </div>
-      )}
-    </Shell>
-  );
+  return <Gate><PassportPage /></Gate>;
 }

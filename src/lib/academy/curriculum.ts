@@ -1,6 +1,6 @@
-import { V12_COURSES, V12_SCHOOLS } from "./curriculum-v12";
-import { V14_COURSES, V14_SCHOOLS } from "./curriculum-v14";
-import { V15_COURSES, V15_SCHOOLS } from "./curriculum-v15";
+import { V12_COURSES, V12_SCHOOLS } from "./curriculum-v12.ts";
+import { V14_COURSES, V14_SCHOOLS } from "./curriculum-v14.ts";
+import { V15_COURSES, V15_SCHOOLS } from "./curriculum-v15.ts";
 
 export type Question = {
   prompt: string;

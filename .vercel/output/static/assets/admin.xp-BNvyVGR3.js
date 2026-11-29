@@ -1,1 +1,0 @@
-import{r as e}from"./useRouter-BQP7iqMz.js";import{a as t}from"./admin-BUyOm2qQ.js";import{n}from"./v11-DEQZbeeB.js";var r=e(),i=()=>(0,r.jsx)(t,{children:(0,r.jsx)(n,{})});export{i as component};
