@@ -26,6 +26,8 @@ describe("saas factory rules", () => {
     assert.equal(templateByKey("blank")?.checked, false);
     assert.equal(safePath("../secret.env"), false);
     assert.equal(safePath("src/entitlements.ts"), true);
+    assert.equal(safePath("README.md"), true);
+    assert.equal(safePath("/etc/passwd"), false);
   });
 
   it("stops at the quota and does not invent tokens or prices", () => {

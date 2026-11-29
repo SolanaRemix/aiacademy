@@ -16,7 +16,7 @@ export const SAAS_TEMPLATES = [
 
 export const DEPLOY_TARGETS = ["vercel", "netlify", "github", "container"] as const;
 
-const PATH_OK = /^[a-z0-9][a-z0-9._/-]{0,80}$/;
+const PATH_OK = /^[A-Za-z0-9][A-Za-z0-9._/-]{0,80}$/;
 
 export function templateByKey(key: string) {
   return SAAS_TEMPLATES.find((item) => item.key === key) ?? null;

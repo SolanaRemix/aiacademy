@@ -60,3 +60,28 @@ Brand note from the smoke script: no custom `public/og.jpg`. Not changed in this
 ## Production homepage
 
 A fetch of `https://aiacademy.grok.me` showed the academy title and the line "Enterprise AI university · V1". No deployment id, build log, DNS record, or SSL certificate was inspected. This branch was not published.
+
+## Isolated database execution
+
+Command: `node scripts/v161-isolation.mjs`
+
+Vite loaded the real server modules in middleware mode. The database was a fresh in-memory PGLite. `DATABASE_URL` was not set. No production rows were read or written. Accounts were synthetic ids `v161-student-a` and `v161-student-b`. Exit code 0. 23 checks passed.
+
+| Check | Result |
+| --- | --- |
+| Factory create, save `README.md`, owner read-back | PASS. Body read back as stored. |
+| Other student read, export, write, isolation probe | PASS. Read returned null. Export and write refused. Probe `visible: false`. Owner file unchanged. |
+| Portfolio create, reload, privacy | PASS. Private entry reloaded. Public page returned 0 entries. Public without confirmation refused. The other student could not edit the id. Their passport listed 0 entries. Self-verified status refused. |
+| Career save and reload | PASS. Role `ai-engineer`. Readiness 0 percent with no course evidence. |
+| Skill check | PASS. Score 75, passed, not a duplicate. AI literacy level 3 Intermediate, assessed true, verified false. |
+| Revoked certificate | PASS. `issueCertificate` returned the administrator-closed error. Row stayed `revoked` with the same number. |
+| Exam tutor | PASS. Open attempt paused the tutor before any provider call. After `started_at` was moved back 3 hours, the old row became `expired` and a new attempt id was issued. |
+
+## Fix 3 — factory files with capitals could not be saved
+
+- Issue: `safePath` allowed only lowercase. Every template, including the checked chat starter, writes `README.md`. Create stored it. Save refused it with "That path is not allowed."
+- Root cause: `PATH_OK` was `^[a-z0-9]...`.
+- Files: `src/lib/academy/saas.ts`, `src/lib/academy/saas.test.ts`.
+- Database: none. `..` and absolute paths stay rejected.
+- Test: `safePath("README.md")` is true and `safePath("/etc/passwd")` is false. The isolation script then saved and read back `README.md`.
+

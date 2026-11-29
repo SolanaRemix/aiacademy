@@ -53,10 +53,30 @@ Those tests were not weakened or deleted. The academy half was run on its own an
 | Playwright viewport pass | 0 | 20 page loads, all overflow false. See evidence doc. |
 | xAI POST `grok-4.5` | HTTP 200 | Direct call. Not the tutor ledger. Usage as returned: 1250 / 1 / 1273. |
 
+## Isolated persistence and isolation
+
+Command: `node scripts/v161-isolation.mjs`
+
+- Exit code: 0
+- Checks: 23
+- Pass: 23
+- Fail: 0
+
+Real `createProject`, `saveFile`, `readProject`, `exportProject`, `isolationProbe`, `savePortfolio`, `passportDesk`, `publicPortfolio`, `saveCareer`, `submitSkillCheck`, `issueCertificate`, `startExam`, and `askTutor` ran on a fresh PGLite instance. Not a browser session and not the production database. The tutor pause returned before a provider call.
+
+Command: `node --experimental-strip-types --test src/lib/academy/saas.test.ts`
+
+- Exit code: 0
+- Tests: 5
+- Pass: 5
+- Fail: 0
+
+Includes `README.md` allowed and `/etc/passwd` refused.
+
 ## Not run
 
-- Signed-in login, logout, reload, and session expiry against a student account.
-- Cross-user reads of passport, portfolio, factory files, or certificates.
+- Signed-in login, logout, reload, and session expiry in the browser.
+- The same cross-user checks against the production database.
 - Stripe checkout, webhook signature, entitlement, refund.
 - Database migration applied to Neon or to a production backup.
 - Each of the 8 agent configs and 12 visual graphs executed.

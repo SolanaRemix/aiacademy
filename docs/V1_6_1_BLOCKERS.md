@@ -5,9 +5,9 @@ No production deploy was attempted. These items stayed blocked or untested becau
 | Blocker | What is missing | What was not done |
 | --- | --- | --- |
 | Production database backup | No `DATABASE_URL` and no backup handle in this environment. | No production migration. No restore drill. V1.6.1 adds no SQL file. |
-| Signed-in student session | No test student password was used, and the preview was signed out. | Login, logout, reload persistence, session expiry, and role checks were not executed in a browser. |
-| Second isolated student | No pair of authorized test accounts. | No cross-user request against profiles, quizzes, portfolio, career rows, factory projects, or exports. |
-| Passport and factory persistence | Needs a signed-in session and a database read-back. | Create → save → reload → update was not executed for portfolio or factory files in this pass. Code review shows those writes filter on the session user id. |
+| Signed-in browser session | No browser login was completed. Email sign-up was not driven through the page. | Login, logout, reload, and session expiry were not executed in a browser. Server functions were called directly in `scripts/v161-isolation.mjs`. |
+| Second isolated student | Done only inside the isolated PGLite script, not in the preview the user sees. | Cross-user factory, portfolio, and passport checks passed there. They were not repeated against production. |
+| Passport and factory persistence | The isolated script did create, save, reload, and reject cross-user writes. | The same flow was not clicked in the signed-in preview UI. |
 | Stripe | `STRIPE_SECRET_KEY` is unset here. | No Checkout Session, no webhook, no price mapping, no entitlement change, no refund. Revenue is not reported. |
 | Other model providers | Not configured as live adapters. | OpenAI, Gemini, Anthropic, DeepSeek, and Mistral were not called. |
 | Tutor ledger | The one xAI call was a direct HTTP check, not `askTutor`. | No `ai_usage_logs` row was written for that call. The in-exam tutor pause was not clicked in the UI. |
