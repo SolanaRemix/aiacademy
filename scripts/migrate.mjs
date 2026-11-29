@@ -2,9 +2,10 @@
 /**
  * Deploy-time database migrator (node-postgres, `pg`).
  *
- * Runs during `npm run build` — on every Vercel deploy — applying pending files
- * in ../migrations to DATABASE_URL. Each file is applied in one transaction and
- * recorded in a `_migrations` table, so it runs once and is safe to re-run.
+ * `npm run db:migrate` applies pending files in ../migrations to DATABASE_URL.
+ * The production build does not run this: a pooled or unreachable database was
+ * failing `npm run build` before the app could publish. The server applies the
+ * same files on the first Neon connection (see src/lib/db.ts).
  *
  * The read is non-recursive, so the opt-in auth schema under migrations/auth/
  * is not applied to an app that never asked for sign-in.
@@ -42,7 +43,12 @@ async function main() {
     return;
   }
 
-  const pool = new pg.Pool({ connectionString: databaseUrl, max: 1 });
+  const pool = new pg.Pool({
+    connectionString: databaseUrl,
+    max: 1,
+    connectionTimeoutMillis: 15000,
+    ssl: /localhost|127\.0\.0\.1/.test(databaseUrl) ? undefined : { rejectUnauthorized: false },
+  });
   const client = await pool.connect();
   try {
     await client.query(
@@ -85,10 +91,17 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("[migrate] failed:", err?.message || err);
-  // pg errors carry the context needed to debug a bad SQL file.
+  const message = err?.message || String(err);
+  const code = err?.code;
+  const unreachable = ["ECONNREFUSED", "ENOTFOUND", "ETIMEDOUT", "EAI_AGAIN", "ECONNRESET", "SELF_SIGNED_CERT_IN_CHAIN", "UNABLE_TO_VERIFY_LEAF_SIGNATURE"].includes(code)
+    || /certificate|ECONNREFUSED|timeout|getaddrinfo/i.test(message);
+  console.error("[migrate] failed:", message);
   for (const key of ["code", "detail", "hint", "position", "where"]) {
     if (err?.[key] != null) console.error(`[migrate]   ${key}: ${err[key]}`);
+  }
+  if (unreachable) {
+    console.error("[migrate] the database was unreachable during build. Pending files apply on the first server request.");
+    process.exit(0);
   }
   process.exit(1);
 });

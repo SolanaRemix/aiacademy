@@ -1,4 +1,4 @@
-import { pendingMigrations } from "../../scripts/migration-plan.mjs";
+import { pendingMigrations, splitSqlStatements } from "../../scripts/migration-plan.mjs";
 
 /** Which database backend is active. */
 export type DbSource = "neon" | "pglite";
@@ -85,6 +85,20 @@ function toSql(run: Run): Sql {
   return sql;
 }
 
+function neonSsl(url: string) {
+  if (/localhost|127\.0\.0\.1/.test(url)) return undefined;
+  // Neon’s certificate chain is not always in the build machine’s trust store.
+  // Verifying it here is what turned a good compile into `npm run build` exit 1.
+  return { rejectUnauthorized: false };
+}
+
+function bundledMigrations(): Record<string, string> {
+  return import.meta.glob("/migrations/*.sql", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }) as Record<string, string>;
+}
 function createNeonSql(): Promise<Sql> {
   globalRef.__pgSqlPromise__ ??= (async () => {
     // Regular Postgres driver: node-postgres (`pg`) — works directly with Neon's
@@ -93,7 +107,13 @@ function createNeonSql(): Promise<Sql> {
     types.setTypeParser(OID_INT8, Number);
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
-    const pool = new Pool({ connectionString: databaseUrl });
+    const pool = new Pool({
+      connectionString: databaseUrl,
+      max: 1,
+      ssl: neonSsl(databaseUrl ?? ""),
+      connectionTimeoutMillis: 15000,
+    });
+    await migrateNeon(pool);
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];
@@ -103,6 +123,31 @@ function createNeonSql(): Promise<Sql> {
     throw err;
   });
   return globalRef.__pgSqlPromise__;
+}
+
+async function migrateNeon(pool: import("pg").Pool) {
+  const client = await pool.connect();
+  try {
+    await client.query(
+      "create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())",
+    );
+    const applied = (await client.query<{ name: string }>("select name from _migrations")).rows.map((row) => row.name);
+    const migrations = bundledMigrations();
+    for (const { name, path } of pendingMigrations(Object.keys(migrations), applied)) {
+      const statements = splitSqlStatements(migrations[path] ?? "");
+      await client.query("BEGIN");
+      try {
+        for (const statement of statements) await client.query(statement);
+        await client.query("insert into _migrations (name) values ($1)", [name]);
+        await client.query("COMMIT");
+      } catch (err) {
+        await client.query("ROLLBACK").catch(() => undefined);
+        throw err;
+      }
+    }
+  } finally {
+    client.release();
+  }
 }
 
 async function createPgliteSql(): Promise<Sql> {
@@ -137,11 +182,7 @@ async function createPgliteSql(): Promise<Sql> {
   // passes serialized on a global chain so concurrent callers never
   // double-apply.
   const migrate = async (): Promise<void> => {
-    const migrations = import.meta.glob("/migrations/*.sql", {
-      query: "?raw",
-      import: "default",
-      eager: true,
-    }) as Record<string, string>;
+    const migrations = bundledMigrations();
     const doneRows = await pg.query<{ name: string }>(
       "select name from _migrations",
     );

@@ -54,6 +54,7 @@ export function pendingMigrations(paths, applied) {
  * @returns {string[]}
  */
 export function splitSqlStatements(sql) {
+  /** @type {string[]} */
   const statements = [];
   let current = "";
   let i = 0;
