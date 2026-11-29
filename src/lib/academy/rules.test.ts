@@ -20,6 +20,8 @@ import {
   completionAward,
   ledgerKey,
   comparisonVerdict,
+  examWindowClosed,
+  certificateStudentAction,
 } from "./rules.ts";
 
 describe("academy rules", () => {
@@ -151,5 +153,23 @@ describe("academy rules", () => {
       { mode: "live", ok: true, provider: "openai", model: "example" },
     ]);
     assert.equal(two.multiModel, true);
+  });
+
+  it("closes an exam only after the timed window and the grace", () => {
+    const start = "2026-11-28T12:00:00.000Z";
+    const opened = Date.parse(start);
+    assert.equal(examWindowClosed(start, 30, opened + 30 * 60_000), false);
+    assert.equal(examWindowClosed(start, 30, opened + 30 * 60_000 + 30_000), false);
+    assert.equal(examWindowClosed(start, 30, opened + 30 * 60_000 + 30_001), true);
+    assert.equal(examWindowClosed("not-a-date", 30, opened), false);
+    assert.equal(examWindowClosed(start, 0, opened + 999_999), false);
+  });
+
+  it("refuses a student request that would restore a revoked certificate", () => {
+    assert.equal(certificateStudentAction(null), "create");
+    assert.equal(certificateStudentAction("issued"), "keep");
+    assert.equal(certificateStudentAction("pending_review"), "keep");
+    assert.equal(certificateStudentAction("revoked"), "blocked");
+    assert.equal(certificateStudentAction("rejected"), "blocked");
   });
 });

@@ -1,6 +1,7 @@
 import { getSql, type Sql } from "@/lib/db";
 import { canPerform } from "./rules";
 import { audit } from "./seed.server";
+import { closeExpiredExamAttempts } from "./ops.server";
 import {
   careerTrack,
   coachPrompt,
@@ -231,6 +232,7 @@ export async function publicPortfolio(username: string) {
 export async function askCoach(userId: string, input: { mode: string; question: string }) {
   await ensureIntelligence();
   const sql = await getSql();
+  await closeExpiredExamAttempts(sql, userId);
   const active = await sql`select id from exam_attempts where user_id = ${userId} and status = 'in_progress' limit 1`;
   if (active[0]) return { ok: false as const, error: "The tutor is paused while an examination is in progress." };
   const bag = await bagFor(sql, userId);

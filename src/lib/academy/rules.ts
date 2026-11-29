@@ -590,3 +590,20 @@ export function usernameFrom(name: string, salt: string): string {
   const suffix = salt.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 4) || "0000";
   return `${base}${suffix}`.slice(0, 20);
 }
+
+/** Same grace the exam submit path uses: minutes plus 30 seconds. */
+export function examWindowClosed(startedAt: string | Date, minutes: number, now = Date.now()): boolean {
+  const start = new Date(startedAt).getTime();
+  if (!Number.isFinite(start) || !Number.isInteger(minutes) || minutes <= 0) return false;
+  return now - start > minutes * 60_000 + 30_000;
+}
+
+/**
+ * A student request may create a certificate or leave an issued/pending row alone.
+ * It cannot clear revoked or any other administrator status.
+ */
+export function certificateStudentAction(existingStatus: string | null | undefined): "create" | "keep" | "blocked" {
+  if (!existingStatus) return "create";
+  if (existingStatus === "issued" || existingStatus === "pending_review") return "keep";
+  return "blocked";
+}

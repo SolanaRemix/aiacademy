@@ -21,6 +21,8 @@ import {
   utcDay,
   certificateNumber,
   CHALLENGE_SCHOOL,
+  examWindowClosed,
+  certificateStudentAction,
   type AutoRules,
   type SkillAnswers,
 } from "./rules";
@@ -421,8 +423,25 @@ export async function submitCheck(userId: string, lessonId: number, choice: numb
   return { ok: true as const, correct, explanation: row.explanation };
 }
 
+export async function closeExpiredExamAttempts(sql: Sql, userId: string) {
+  const open = await sql<{ id: number; started_at: string; minutes: number }>`select a.id, a.started_at::text as started_at, e.minutes
+    from exam_attempts a join exams e on e.id = a.exam_id
+    where a.user_id = ${userId} and a.status = 'in_progress'`;
+  const closed: number[] = [];
+  for (const row of open) {
+    if (!examWindowClosed(row.started_at, Number(row.minutes))) continue;
+    const updated = await sql<{ id: number }>`update exam_attempts set status = 'expired', passed = false, submitted_at = now()
+      where id = ${row.id} and user_id = ${userId} and status = 'in_progress' returning id`;
+    if (!updated[0]) continue;
+    closed.push(updated[0].id);
+    await audit(sql, userId, "exam.expire", String(updated[0].id), "Window closed. The attempt stays on the record and the tutor lock is released.");
+  }
+  return closed;
+}
+
 export async function examBoard(userId: string) {
   const { sql } = await requireProfile(userId);
+  await closeExpiredExamAttempts(sql, userId);
   const rows = await sql<{
     course_slug: string;
     title: string;
@@ -443,6 +462,7 @@ export async function startExam(userId: string, courseSlug: string) {
   const exam = exams[0];
   if (!exam) return { ok: false as const, error: "Examination not found." };
   if (!planAllows(profile.plan_key, exam.tier)) return { ok: false as const, error: "Your plan does not include this examination." };
+  await closeExpiredExamAttempts(sql, userId);
   const existing = await sql<{ id: number; started_at: string }>`select id, started_at::text as started_at from exam_attempts where user_id = ${userId} and exam_id = ${exam.id} and status = 'in_progress' order by id desc limit 1`;
   const used = await sql<{ n: number }>`select count(*)::int as n from exam_attempts where user_id = ${userId} and exam_id = ${exam.id} and status = 'submitted'`;
   if (n(used[0]?.n) >= 5 && !existing[0]) return { ok: false as const, error: "Attempt limit reached. An administrator can reset attempts." };
@@ -652,6 +672,7 @@ export async function runLab(userId: string, prompt: string) {
 
 export async function askTutor(userId: string, input: { courseSlug: string; lessonSlug: string; question: string }) {
   const { sql, profile } = await requireProfile(userId);
+  await closeExpiredExamAttempts(sql, userId);
   const active = await sql`select id from exam_attempts where user_id = ${userId} and status = 'in_progress' limit 1`;
   if (active[0]) return { ok: false as const, error: "The tutor is paused while an examination is in progress." };
   const lessons = await sql<{ title: string; body: string; tier: string; course: string }>`select l.title, l.body, c.tier, c.title as course from lessons l join courses c on c.slug = l.course_slug where l.course_slug = ${input.courseSlug} and l.slug = ${input.lessonSlug}`;
@@ -772,7 +793,12 @@ export async function issueCertificate(userId: string, certKey: string) {
   const spec = CERTS.find((item) => item.key === certKey);
   if (!spec) return { ok: false as const, error: "Unknown certificate." };
   const existing = await sql<{ number: string; status: string }>`select number, status from certificates where user_id = ${userId} and cert_key = ${certKey}`;
-  if (existing[0]?.status === "issued") return { ok: true as const, number: existing[0].number, status: "issued" };
+  if (existing[0]?.status === "issued") return { ok: true as const, number: existing[0].number, status: "issued" as const };
+  const decision = certificateStudentAction(existing[0]?.status);
+  if (decision === "keep" && existing[0]) return { ok: true as const, number: existing[0].number, status: existing[0].status };
+  if (decision === "blocked") {
+    return { ok: false as const, error: "An administrator closed this certificate. A student request cannot restore or replace it." };
+  }
   const input = {
     plan: profile.plan_key,
     completedCourses: await completedCourseSlugs(sql, userId),
