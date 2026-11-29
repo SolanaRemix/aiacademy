@@ -10,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { isMigrationFile, migrationName, pendingMigrations } from "./migration-plan.mjs";
+import { isMigrationFile, migrationName, pendingMigrations, splitSqlStatements } from "./migration-plan.mjs";
 import { projectRoot } from "./with-app-env.mjs";
 
 const AUTH_MIGRATION = "0001_auth.sql";
@@ -77,6 +77,18 @@ test("this workspace's auth schema copy is byte-identical to its source", () => 
     pair.source,
     "migrations/0001_auth.sql has been edited — it must stay a verbatim copy of migrations/auth/0001_auth.sql",
   );
+});
+
+test("statements stay separate without splitting a semicolon inside text", () => {
+  const parts = splitSqlStatements(`
+    -- header
+    create table if not exists lessons (title text not null default 'a;b');
+    create index if not exists lessons_title on lessons (title);
+    /* block; still one */
+  `);
+  assert.equal(parts.length, 2);
+  assert.match(parts[0], /default 'a;b'/);
+  assert.match(parts[1], /create index/);
 });
 
 test("the copy check reads both files and catches an edit", () => {
