@@ -90,6 +90,9 @@ describe("skill passport", () => {
     assert.match(live?.note ?? "", /not verified/i);
     assert.equal(integrationBoard({ xaiKey: true, stripeKey: false, stripePrice: false }).find((row) => row.id === "stripe-student")?.status, "NOT_CONNECTED");
     assert.equal(integrationBoard({ xaiKey: false, stripeKey: true, stripePrice: true }).find((row) => row.id === "stripe-academy")?.status, "CONFIGURED");
+    assert.equal(integrationBoard({ xaiKey: false, stripeKey: false, stripePrice: false }).find((row) => row.id === "openrouter")?.status, "NOT_CONNECTED");
+    assert.equal(integrationBoard({ xaiKey: false, stripeKey: false, stripePrice: false, openrouterKey: true }).find((row) => row.id === "openrouter")?.status, "CONFIGURED");
+    assert.notEqual(integrationBoard({ xaiKey: true, stripeKey: true, stripePrice: true, openaiKey: true }).find((row) => row.id === "openai")?.status, "VERIFIED");
     assert.match(coachPrompt("challenge", "help", "none"), /answer keys/i);
     assert.match(coachPrompt("career", "help", "none"), /salary/i);
     assert.equal(skillPassport(empty).every((skill) => skill.level === 0), true);

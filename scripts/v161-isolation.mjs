@@ -23,6 +23,7 @@ try {
   const ops = await vite.ssrLoadModule("/src/lib/academy/ops.server.ts");
   const saas = await vite.ssrLoadModule("/src/lib/academy/saas.server.ts");
   const intel = await vite.ssrLoadModule("/src/lib/academy/intelligence.server.ts");
+  const agents = await vite.ssrLoadModule("/src/lib/academy/agents.server.ts");
 
   await ops.ensureProfile(A, "Student A");
   await ops.ensureProfile(B, "Student B");
@@ -179,6 +180,25 @@ try {
     old[0]?.status === "expired" && restarted.ok === true && restarted.attemptId !== started.attemptId,
     JSON.stringify({ old: old[0]?.status, next: restarted.attemptId, error: restarted.error }),
   );
+
+  const enrolled = await ops.enroll(A, "ai-foundations");
+  record("enroll foundations", enrolled.ok === true, JSON.stringify(enrolled));
+  const cardRows = await sql`select l.slug, q.id from lessons l join lesson_questions q on q.lesson_id = l.id where l.course_slug = 'ai-foundations' order by l.sort_order, q.id limit 1`;
+  const lesson = await ops.lessonDetail("ai-foundations", cardRows[0].slug, A);
+  record("lesson has no video until an admin saves one", lesson?.media?.state === "not_attached" && lesson.question?.id === cardRows[0].id, JSON.stringify({ media: lesson?.media?.state, question: lesson?.question?.id }));
+  const hidden = JSON.stringify(lesson?.question ?? {});
+  record("lesson payload does not include the answer index", !hidden.includes("answer_index"), "checked");
+  const flipped = await ops.revealCard(A, cardRows[0].id);
+  record("enrolled student can flip the card", flipped.ok === true && flipped.answer.length > 0, flipped.ok ? "answer returned" : JSON.stringify(flipped));
+  const blockedFlip = await ops.revealCard(B, cardRows[0].id);
+  record("other student cannot flip the card", blockedFlip.ok === false, JSON.stringify(blockedFlip));
+  const known = await ops.reviewCard(A, cardRows[0].id, "know");
+  const again = await ops.reviewCard(A, cardRows[0].id, "know");
+  record("known card awards 2 XP once", known.ok === true && known.awarded === true && again.ok === true && again.awarded === false, JSON.stringify({ first: known.awarded, second: again.awarded }));
+  const missed = await ops.reviewCard(A, cardRows[0].id, "again");
+  record("a miss is stored for one day", missed.ok === true && missed.intervalDays === 1, JSON.stringify(missed));
+  const routed = await agents.callProvider(sql, A, "openrouter", "openai/gpt-4o-mini", "Reply with one word.", "ping", "playground");
+  record("openrouter without a key does not substitute", routed.ok === false && routed.status === "not_configured", routed.error ?? "");
 
   console.log(JSON.stringify({ ok: true, checks: results.length, results }, null, 2));
 } finally {

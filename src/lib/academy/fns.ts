@@ -123,6 +123,31 @@ export const submitLessonCheck = createServerFn({ method: "POST" })
     return submitCheck(context.userId, data.lessonId, data.choice);
   });
 
+export const revealLessonCard = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((id: number) => {
+    const questionId = Number(id);
+    if (!Number.isInteger(questionId) || questionId < 1) throw new Error("Invalid input");
+    return questionId;
+  })
+  .handler(async ({ data, context }) => {
+    const { revealCard } = await import("./ops.server");
+    return revealCard(context.userId, data);
+  });
+
+export const reviewLessonCard = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: { questionId: number; rating: string }) => {
+    const questionId = Number(input?.questionId);
+    if (!Number.isInteger(questionId) || questionId < 1) throw new Error("Invalid input");
+    if (input?.rating !== "know" && input?.rating !== "again") throw new Error("Invalid input");
+    return { questionId, rating: input.rating as "know" | "again" };
+  })
+  .handler(async ({ data, context }) => {
+    const { reviewCard } = await import("./ops.server");
+    return reviewCard(context.userId, data.questionId, data.rating);
+  });
+
 export const getExams = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
@@ -475,10 +500,11 @@ export const saveCourse = createServerFn({ method: "POST" })
 
 export const saveLesson = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((input: { id: number; title: string; body: string }) => ({
+  .validator((input: { id: number; title: string; body: string; videoUrl?: string }) => ({
     id: Number(input?.id),
     title: text(input?.title, 160),
     body: text(input?.body, 20000),
+    videoUrl: optionalText(input?.videoUrl, 400),
   }))
   .handler(async ({ data, context }) => {
     const { updateLesson } = await import("./ops.server");
@@ -764,7 +790,7 @@ export const haltSandbox = createServerFn({ method: "POST" })
 export const runComparison = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((input: { title?: string; system?: string; prompt: string; panels: { slot: number; provider: string; model: string; mode: string }[] }) => {
-    const allowed = new Set(["xai", "openai", "google", "anthropic", "deepseek"]);
+    const allowed = new Set(["xai", "openai", "google", "anthropic", "deepseek", "mistral", "openrouter"]);
     if (!Array.isArray(input?.panels) || input.panels.length < 1 || input.panels.length > 4) throw new Error("Invalid input");
     const panels = input.panels.map((panel) => {
       const slot = Number(panel?.slot);

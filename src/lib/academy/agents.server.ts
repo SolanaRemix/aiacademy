@@ -73,6 +73,7 @@ const EXTERNAL: Record<string, { env: string; url: string; style: "openai" | "an
   openai: { env: "OPENAI_API_KEY", url: "https://api.openai.com/v1/chat/completions", style: "openai" },
   deepseek: { env: "DEEPSEEK_API_KEY", url: "https://api.deepseek.com/chat/completions", style: "openai" },
   mistral: { env: "MISTRAL_API_KEY", url: "https://api.mistral.ai/v1/chat/completions", style: "openai" },
+  openrouter: { env: "OPENROUTER_API_KEY", url: "https://openrouter.ai/api/v1/chat/completions", style: "openai" },
   anthropic: { env: "ANTHROPIC_API_KEY", url: "https://api.anthropic.com/v1/messages", style: "anthropic" },
   google: { env: "GEMINI_API_KEY", url: "https://generativelanguage.googleapis.com/v1beta/models", style: "gemini" },
 };
@@ -225,14 +226,18 @@ export async function saveAgent(
   input: { id: number | null; name: string; description: string; instructions: string; tools: string; memoryNote: string; requireApproval: boolean; templateKey: string; provider: string; model: string },
 ) {
   if (!toolOk(input.tools)) return { ok: false as const, error: "That tool is not on the allowlist. Choose none or knowledge search." };
-  let provider = ["xai", "openai", "google", "anthropic", "deepseek", "mistral"].includes(input.provider) ? input.provider : "xai";
-  let model = input.model.slice(0, 80) || "grok-4.5";
+  let provider = ["xai", "openai", "google", "anthropic", "deepseek", "mistral", "openrouter"].includes(input.provider) ? input.provider : "xai";
+  let model = input.model.slice(0, 80);
   if (input.model.startsWith("custom:")) {
     const { customModelAssignable } = await import("./models.server");
     const allowed = await customModelAssignable(userId, input.model);
     if (!allowed.ok) return allowed;
     provider = "custom";
     model = input.model.slice(0, 80);
+  } else if (!model && provider === "xai") {
+    model = "grok-4.5";
+  } else if (!model) {
+    return { ok: false as const, error: "Set a model id from that provider. Grok was not substituted." };
   }
   const sql = await getSql();
   await ensureSeeded();

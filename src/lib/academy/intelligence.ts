@@ -482,24 +482,35 @@ export type IntegrationRow = {
   note: string;
 };
 
-export function integrationBoard(flags: { xaiKey: boolean; stripeKey: boolean; stripePrice: boolean }): IntegrationRow[] {
+export function integrationBoard(flags: {
+  xaiKey: boolean;
+  stripeKey: boolean;
+  stripePrice: boolean;
+  openaiKey?: boolean;
+  googleKey?: boolean;
+  anthropicKey?: boolean;
+  deepseekKey?: boolean;
+  mistralKey?: boolean;
+  openrouterKey?: boolean;
+}): IntegrationRow[] {
   const stripeReady = flags.stripeKey && flags.stripePrice;
+  const provider = (id: string, name: string, configured: boolean | undefined, extra: string): IntegrationRow => ({
+    id,
+    group: "AI providers",
+    name,
+    status: configured ? "CONFIGURED" : "NOT_CONNECTED",
+    note: configured
+      ? "A server key is present. This board did not call the API, so the status is not verified."
+      : extra,
+  });
   return [
-    {
-      id: "xai",
-      group: "AI providers",
-      name: "xAI",
-      status: flags.xaiKey ? "CONFIGURED" : "NOT_CONNECTED",
-      note: flags.xaiKey
-        ? "A server key is present. This page does not call the API. Configured is not verified."
-        : "No server key is set. Chat and the tutor return not configured.",
-    },
-    { id: "openai", group: "AI providers", name: "OpenAI", status: "NOT_CONNECTED", note: "The adapter fails closed. It is not called as a substitute." },
-    { id: "google", group: "AI providers", name: "Google Gemini", status: "NOT_CONNECTED", note: "The adapter fails closed." },
-    { id: "anthropic", group: "AI providers", name: "Anthropic", status: "NOT_CONNECTED", note: "The adapter fails closed." },
-    { id: "deepseek", group: "AI providers", name: "DeepSeek", status: "NOT_CONNECTED", note: "The adapter fails closed." },
-    { id: "mistral", group: "AI providers", name: "Mistral", status: "NOT_CONNECTED", note: "The adapter fails closed." },
-    { id: "openrouter", group: "AI providers", name: "OpenRouter", status: "NOT_IMPLEMENTED", note: "No adapter is wired." },
+    provider("xai", "xAI", flags.xaiKey, "No server key is set. Chat and the tutor return not configured."),
+    provider("openai", "OpenAI", flags.openaiKey, "The adapter fails closed. It is not called as a substitute."),
+    provider("google", "Google Gemini", flags.googleKey, "The adapter fails closed."),
+    provider("anthropic", "Anthropic", flags.anthropicKey, "The adapter fails closed."),
+    provider("deepseek", "DeepSeek", flags.deepseekKey, "The adapter fails closed."),
+    provider("mistral", "Mistral", flags.mistralKey, "The adapter fails closed."),
+    provider("openrouter", "OpenRouter", flags.openrouterKey, "An OpenAI-compatible adapter is wired. No call is made without OPENROUTER_API_KEY, and Grok is not substituted."),
     { id: "stripe-academy", group: "Payments", name: "Stripe for academy plans", status: stripeReady ? "CONFIGURED" : "NOT_CONNECTED", note: stripeReady ? "A secret and a price id are present. This board did not run a webhook test, so the status is not verified." : "A secret and a price id are not both set. Orders stay awaiting confirmation." },
     { id: "stripe-student", group: "Payments", name: "Student-product checkout", status: "NOT_CONNECTED", note: "Factory checkout stays not connected. It does not reuse the academy plan switch." },
     { id: "vercel", group: "Hosting", name: "Vercel deploy", status: "NOT_IMPLEMENTED", note: "Factory deploy stores not_integrated. No deployment id is returned." },

@@ -287,6 +287,12 @@ export function integrations() {
     xaiKey: Boolean(process.env.XAI_API_KEY),
     stripeKey: Boolean(process.env.STRIPE_SECRET_KEY),
     stripePrice: Boolean(process.env.STRIPE_PRICE_PRO || process.env.STRIPE_PRICE_PROFESSIONAL || process.env.STRIPE_PRICE_ENTERPRISE),
+    openaiKey: Boolean(process.env.OPENAI_API_KEY),
+    googleKey: Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY),
+    anthropicKey: Boolean(process.env.ANTHROPIC_API_KEY),
+    deepseekKey: Boolean(process.env.DEEPSEEK_API_KEY),
+    mistralKey: Boolean(process.env.MISTRAL_API_KEY),
+    openrouterKey: Boolean(process.env.OPENROUTER_API_KEY),
   });
 }
 

@@ -176,9 +176,10 @@ export function AdminCoursePage({ slug }: { slug: string }) {
           <form key={lesson.id} className="grid gap-2 rounded-lg bg-surface p-4" onSubmit={(event) => {
             event.preventDefault();
             const form = new FormData(event.currentTarget);
-            saveLesson({ data: { id: lesson.id, title: String(form.get("title")), body: String(form.get("body")) } }).then(() => setMessage(`Saved ${lesson.slug}`));
+            saveLesson({ data: { id: lesson.id, title: String(form.get("title")), body: String(form.get("body")), videoUrl: String(form.get("video") ?? "") } }).then((result) => setMessage(result.ok ? `Saved ${lesson.slug}. Video: ${result.media}.` : result.error));
           }}>
             <input name="title" className={inputClass} defaultValue={lesson.title} />
+            <input name="video" className={inputClass} defaultValue={lesson.video_url} placeholder="https video link, or leave empty" />
             <textarea name="body" className={`${inputClass} min-h-40`} defaultValue={lesson.body} />
             <Button type="submit" variant="quiet">Save lesson</Button>
           </form>

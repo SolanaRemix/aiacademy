@@ -668,7 +668,7 @@ export async function reviewBattle(userId: string, submissionId: number, approve
   return { ok: true as const, status };
 }
 
-const STUDIO_PROVIDERS = new Set(["xai", "openai", "google", "anthropic", "deepseek", "mistral"]);
+const STUDIO_PROVIDERS = new Set(["xai", "openai", "google", "anthropic", "deepseek", "mistral", "openrouter"]);
 const PROVIDER_KEY: Record<string, string> = {
   xai: "XAI_API_KEY",
   openai: "OPENAI_API_KEY",

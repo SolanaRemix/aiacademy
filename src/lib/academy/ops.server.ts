@@ -26,6 +26,7 @@ import {
   type AutoRules,
   type SkillAnswers,
 } from "./rules";
+import { cardAwardKey, lessonMedia, reviewSchedule } from "./learning";
 import { audit, ensureSeeded } from "./seed.server";
 import { awardCourseIfComplete, awardXp, ensureSocial } from "./xp.server";
 
@@ -287,7 +288,16 @@ export async function myLearning(userId: string) {
   const notes = await sql<{ id: number; title: string; body: string; read: boolean }>`select id, title, body, read from notifications where user_id = ${userId} order by created_at desc limit 12`;
   const assessment = await sql<{ course_slug: string; reason: string }>`select course_slug, reason from skill_assessments where user_id = ${userId}`;
   const learning = await sql<{ learning_streak: number }>`select learning_streak from student_social_settings where user_id = ${userId}`;
-  return { profile, level: levelForXp(profile.xp), learningStreak: n(learning[0]?.learning_streak), courses: rows.map((row) => ({ ...row, lessons: n(row.lessons), done: n(row.done) })), notifications: notes, assessment: assessment[0] ?? null };
+  const nextLesson = await sql<{ course_slug: string; course_title: string; lesson_slug: string; lesson_title: string }>`select c.slug as course_slug, c.title as course_title, l.slug as lesson_slug, l.title as lesson_title
+    from enrollments e
+    join courses c on c.slug = e.course_slug
+    join lessons l on l.course_slug = c.slug
+    left join lesson_progress p on p.lesson_id = l.id and p.user_id = ${userId} and p.status = 'completed'
+    where e.user_id = ${userId} and p.lesson_id is null
+    order by e.enrolled_at desc, l.sort_order
+    limit 1`;
+  const due = await sql<{ n: number }>`select count(*)::int as n from card_reviews where user_id = ${userId} and next_review_at <= now()`;
+  return { profile, level: levelForXp(profile.xp), learningStreak: n(learning[0]?.learning_streak), courses: rows.map((row) => ({ ...row, lessons: n(row.lessons), done: n(row.done) })), notifications: notes, assessment: assessment[0] ?? null, continueLearning: nextLesson[0] ?? null, cardsDue: n(due[0]?.n) };
 }
 
 export async function catalog() {
@@ -348,7 +358,7 @@ export async function courseDetail(slug: string, userId: string | null) {
 
 export async function lessonDetail(courseSlug: string, lessonSlug: string, userId: string) {
   const { sql, profile } = await requireProfile(userId);
-  const lessons = await sql<{ id: number; title: string; minutes: number; objectives: string; body: string; slug: string }>`select l.id, l.title, l.minutes, l.objectives, l.body, l.slug from lessons l join courses c on c.slug = l.course_slug where l.course_slug = ${courseSlug} and l.slug = ${lessonSlug} and c.published = true`;
+  const lessons = await sql<{ id: number; title: string; minutes: number; objectives: string; body: string; slug: string; video_url: string }>`select l.id, l.title, l.minutes, l.objectives, l.body, l.slug, l.video_url from lessons l join courses c on c.slug = l.course_slug where l.course_slug = ${courseSlug} and l.slug = ${lessonSlug} and c.published = true`;
   const lesson = lessons[0];
   if (!lesson) return null;
   const courseRows = await sql<{ title: string; tier: string; slug: string }>`select title, tier, slug from courses where slug = ${courseSlug}`;
@@ -364,7 +374,8 @@ export async function lessonDetail(courseSlug: string, lessonSlug: string, userI
     allowed,
     course,
     lesson: allowed ? lesson : { ...lesson, body: "" },
-    question: question ? { id: question.id, prompt: question.prompt, choices: parseChoices(question.choices) } : null,
+    question: question && allowed ? { id: question.id, prompt: question.prompt, choices: parseChoices(question.choices) } : null,
+    media: allowed ? lessonMedia(lesson.video_url) : { state: "not_attached" as const, href: "" },
     completed: progress[0]?.status === "completed",
     previous: index > 0 ? neighbors[index - 1] : null,
     next: index >= 0 && index < neighbors.length - 1 ? neighbors[index + 1] : null,
@@ -378,6 +389,55 @@ export async function enroll(userId: string, courseSlug: string) {
   await sql`insert into enrollments (user_id, course_slug) values (${userId}, ${courseSlug}) on conflict do nothing`;
   await audit(sql, userId, "course.enroll", courseSlug, "");
   return { ok: true as const };
+}
+
+async function ownedQuestion(sql: Sql, userId: string, questionId: number) {
+  const rows = await sql<{ id: number; course_slug: string; explanation: string; choices: string; answer_index: number }>`select q.id, l.course_slug, q.explanation, q.choices, q.answer_index
+    from lesson_questions q
+    join lessons l on l.id = q.lesson_id
+    join courses c on c.slug = l.course_slug
+    where q.id = ${questionId} and c.published = true`;
+  const row = rows[0];
+  if (!row) return { ok: false as const, error: "That card is not on a published lesson." };
+  const enrolled = await sql`select 1 as ok from enrollments where user_id = ${userId} and course_slug = ${row.course_slug}`;
+  if (!enrolled[0]) return { ok: false as const, error: "Enroll in the course before opening this card." };
+  return { ok: true as const, row };
+}
+
+export async function revealCard(userId: string, questionId: number) {
+  const { sql } = await requireProfile(userId);
+  const owned = await ownedQuestion(sql, userId, questionId);
+  if (!owned.ok) return owned;
+  const choices = parseChoices(owned.row.choices);
+  const answer = choices[owned.row.answer_index] ?? "";
+  return { ok: true as const, explanation: owned.row.explanation, answer };
+}
+
+export async function reviewCard(userId: string, questionId: number, rating: "know" | "again") {
+  const { sql } = await requireProfile(userId);
+  const owned = await ownedQuestion(sql, userId, questionId);
+  if (!owned.ok) return owned;
+  const prior = await sql<{ interval_days: number }>`select interval_days from card_reviews where user_id = ${userId} and question_id = ${questionId}`;
+  const schedule = reviewSchedule(n(prior[0]?.interval_days), rating);
+  await sql`insert into card_reviews (user_id, question_id, rating, interval_days, next_review_at, review_count)
+    values (${userId}, ${questionId}, ${rating}, ${schedule.intervalDays}, ${schedule.nextReviewAt}, 1)
+    on conflict (user_id, question_id) do update set rating = ${rating}, interval_days = ${schedule.intervalDays}, next_review_at = ${schedule.nextReviewAt}, review_count = card_reviews.review_count + 1, updated_at = now()`;
+  let awarded = false;
+  if (rating === "know") {
+    const xp = await awardXp(sql, {
+      userId,
+      activity: "card_review",
+      idempotencyKey: cardAwardKey(userId, questionId),
+      title: "Flashcard marked known",
+      ref: String(questionId),
+      courseSlug: owned.row.course_slug,
+      xp: 2,
+      publish: false,
+    });
+    awarded = xp.awarded;
+  }
+  await audit(sql, userId, "card.review", String(questionId), rating);
+  return { ok: true as const, intervalDays: schedule.intervalDays, nextReviewAt: schedule.nextReviewAt, awarded };
 }
 
 export async function submitCheck(userId: string, lessonId: number, choice: number) {
@@ -1080,7 +1140,7 @@ export async function adminCourses(userId: string) {
 export async function adminCourse(userId: string, slug: string) {
   const { sql } = await staff(userId, "curriculum");
   const courses = await sql<{ slug: string; title: string; summary: string; published: boolean; tier: string }>`select slug, title, summary, published, tier from courses where slug = ${slug}`;
-  const lessons = await sql<{ id: number; slug: string; title: string; body: string }>`select id, slug, title, body from lessons where course_slug = ${slug} order by sort_order`;
+  const lessons = await sql<{ id: number; slug: string; title: string; body: string; video_url: string }>`select id, slug, title, body, video_url from lessons where course_slug = ${slug} order by sort_order`;
   return { course: courses[0] ?? null, lessons };
 }
 
@@ -1092,11 +1152,13 @@ export async function updateCourse(userId: string, input: { slug: string; title:
   return { ok: true as const };
 }
 
-export async function updateLesson(userId: string, input: { id: number; title: string; body: string }) {
+export async function updateLesson(userId: string, input: { id: number; title: string; body: string; videoUrl: string }) {
   const { sql } = await staff(userId, "curriculum");
-  await sql`update lessons set title = ${input.title}, body = ${input.body} where id = ${input.id}`;
-  await audit(sql, userId, "lesson.update", String(input.id), input.title);
-  return { ok: true as const };
+  const media = lessonMedia(input.videoUrl);
+  if (media.state === "rejected") return { ok: false as const, error: "Video links must be https, with no password in the URL. Nothing was saved." };
+  await sql`update lessons set title = ${input.title}, body = ${input.body}, video_url = ${media.href} where id = ${input.id}`;
+  await audit(sql, userId, "lesson.update", String(input.id), media.state);
+  return { ok: true as const, media: media.state };
 }
 
 export async function reviewQueue(userId: string) {
